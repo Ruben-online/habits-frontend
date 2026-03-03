@@ -1,40 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Habits Frontend
 
-## Getting Started
+Frontend de la aplicación de gestión de hábitos, desarrollado con **Next.js**, **Redux** y **Tailwind CSS**.  
+Se conecta a un backend en **Express.js** con **MongoDB** para crear, listar y completar hábitos diarios.
 
-First, run the development server:
+---
+
+## 📂 Estructura del proyecto
+habits-frontend/
+├─ src/
+│ ├─ components/ ← Componentes reutilizables (HabitCard, formularios, etc.)
+│ ├─ pages/ ← Páginas de Next.js (_app.js, index.js)
+│ ├─ store/ ← Redux (store.js, habitsSlice.js)
+│ └─ styles/ ← Estilos globales y específicos
+├─ public/ ← Recursos públicos (imágenes, favicon)
+├─ package.json
+├─ .gitignore
+└─ README.md
+---
+
+## ⚙️ Requisitos previos
+
+- Node.js >= 18
+- npm >= 9
+- Backend corriendo en `http://localhost:3000` (o el puerto que tengas configurado)
+- MongoDB Atlas configurado en el backend
+
+---
+
+## 🛠 Instalación y ejecución
+
+1. **Clonar el repositorio**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/tu-usuario/habits-frontend.git
+cd habits-frontend
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+2. **Instalar dependencias**
+```bash
+npm install
+```
+3. **Configurar variables de entorno**
+- Crear un archivo .env.local en la raiz del proyecto
+```bash
+NEXT_PUBLIC_BACKEND_URL=http://localhost:3000
+```
+4. **Ejecutar el proyecto**
+```bash
+npm run dev
+```
