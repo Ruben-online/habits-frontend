@@ -6,6 +6,7 @@ Se conecta a un backend en **Express.js** con **MongoDB** para crear, listar y c
 ---
 
 ## 📂 Estructura del proyecto
+```bash
 habits-frontend/
 ├─ src/
 │ ├─ components/ ← Componentes reutilizables (HabitCard, formularios, etc.)
@@ -16,6 +17,7 @@ habits-frontend/
 ├─ package.json
 ├─ .gitignore
 └─ README.md
+```
 ---
 
 ## ⚙️ Requisitos previos
