@@ -11,19 +11,60 @@ export default function Home() {
   }, [dispatch])
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Mis Hábitos</h1>
+    <div className="min-h-screen bg-gray-100 p-10 flex flex-col items-center">
+
+      <h1 className="text-4xl font-bold text-blue-600 mb-8">
+        Mis Hábitos
+      </h1>
+
+      {/* Barra de progreso (NO dinámica por ahora) */}
+      <div className="w-full max-w-xl mb-8">
+        <p className="mb-2 font-semibold">Progreso del día</p>
+
+        <div className="w-full bg-gray-300 rounded-full h-4">
+          <div className="bg-green-500 h-4 rounded-full w-1/3"></div>
+        </div>
+      </div>
 
       {status === 'loading' && <p>Cargando hábitos...</p>}
       {status === 'failed' && <p>Error: {error}</p>}
 
-      <ul>
+      <div className="w-full max-w-xl">
+
         {habits.map((habit) => (
-          <li key={habit._id} className="mb-2">
-            <strong>{habit.title}</strong> - {habit.description} - <em>Racha actual: {habit.currentStreak}</em>
-          </li>
+
+          <div
+            key={habit._id}
+            className="bg-white shadow-md rounded-lg p-4 mb-4 flex justify-between items-center"
+          >
+
+            <div>
+              <h2 className="text-lg font-bold">
+                {habit.title}
+              </h2>
+
+              <p className="text-gray-600">
+                {habit.description}
+              </p>
+
+              <p className="text-sm text-gray-500">
+                Racha actual: {habit.currentStreak}
+              </p>
+            </div>
+
+            {/* Botón Done (solo visual) */}
+            <button
+              className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
+            >
+              Done
+            </button>
+
+          </div>
+
         ))}
-      </ul>
+
+      </div>
+
     </div>
   )
 }
