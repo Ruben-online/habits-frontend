@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { fetchHabits } from '../store/habitsSlice'
+import { fetchHabits, completeHabit } from '../store/habitsSlice'
 
 export default function Home() {
   const dispatch = useDispatch()
@@ -10,6 +10,15 @@ export default function Home() {
     dispatch(fetchHabits())
   }, [dispatch])
 
+  const handleComplete = (habitId) => {
+    dispatch(completeHabit(habitId))
+  }
+
+  // Calcular progreso del día
+  const completedHabits = habits.filter(habit => habit.currentStreak > 0).length
+  const totalHabits = habits.length
+  const progress = totalHabits > 0 ? (completedHabits / totalHabits) * 100 : 0
+
   return (
     <div className="min-h-screen bg-gray-100 p-10 flex flex-col items-center">
 
@@ -17,12 +26,15 @@ export default function Home() {
         Mis Hábitos
       </h1>
 
-      {/* Barra de progreso (NO dinámica por ahora) */}
+      {/* Barra de progreso dinámica */}
       <div className="w-full max-w-xl mb-8">
         <p className="mb-2 font-semibold">Progreso del día</p>
 
         <div className="w-full bg-gray-300 rounded-full h-4">
-          <div className="bg-green-500 h-4 rounded-full w-1/3"></div>
+          <div
+            className="bg-green-500 h-4 rounded-full"
+            style={{ width: `${progress}%` }}
+          ></div>
         </div>
       </div>
 
@@ -52,8 +64,8 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Botón Done (solo visual) */}
             <button
+              onClick={() => handleComplete(habit._id)}
               className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
             >
               Done
