@@ -14,21 +14,29 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/users/login`,
-        { email, password }
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/login`,
+        {
+          email,
+          password
+        }
       )
 
       // 💾 guardar token
       localStorage.setItem('token', res.data.token)
 
-      // opcional: guardar usuario
+      // 💾 guardar usuario
       localStorage.setItem('user', JSON.stringify(res.data.user))
+
+      // limpiar error si existía
+      setError(null)
 
       // redirigir
       router.push('/')
 
     } catch (err) {
-      setError(err.response?.data?.message || 'Error al iniciar sesión')
+      setError(
+        err.response?.data?.message || 'Error al iniciar sesión'
+      )
     }
   }
 
@@ -45,7 +53,9 @@ export default function Login() {
         </h1>
 
         {error && (
-          <p className="text-red-500 mb-4 text-center">{error}</p>
+          <p className="text-red-500 mb-4 text-center">
+            {error}
+          </p>
         )}
 
         <input
