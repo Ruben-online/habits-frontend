@@ -1,65 +1,78 @@
-// src/store/habitsSlice.js
-
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios'
 
-// Async thunk para traer hábitos desde el backend
-export const fetchHabits = createAsyncThunk(
-  'habits/fetchHabits',
-  async () => {
-    const response = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/habits`)
-    return response.data
-  }
-)
+const API = process.env.NEXT_PUBLIC_BACKEND_URL
 
-// Async thunk para marcar hábito como completado
-export const completeHabit = createAsyncThunk(
-  'habits/completeHabit',
-  async (habitId) => {
-    const response = await axios.patch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/habits/${habitId}/complete`
-    )
-    return response.data.habit
-  }
-)
+// =====================
+// FETCH HABITS
+// =====================
+export const fetchHabits = createAsyncThunk('habits/fetch', async () => {
+  const token = localStorage.getItem('token')
 
-// Slice de hábitos
-const habitsSlice = createSlice({
+  const res = await axios.get(`${API}/api/habits`, {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+
+  return res.data
+})
+
+// =====================
+// COMPLETE HABIT
+// =====================
+export const completeHabit = createAsyncThunk('habits/complete', async (id) => {
+  const token = localStorage.getItem('token')
+
+  const res = await axios.patch(
+    `${API}/api/habits/${id}/complete`,
+    {},
+    { headers: { Authorization: `Bearer ${token}` } }
+  )
+
+  return res.data.habit
+})
+
+// =====================
+// ➕ CREATE HABIT (NUEVO)
+// =====================
+export const createHabit = createAsyncThunk('habits/create', async (data) => {
+  const token = localStorage.getItem('token')
+
+  const res = await axios.post(
+    `${API}/api/habits`,
+    data,
+    {
+      headers: { Authorization: `Bearer ${token}` }
+    }
+  )
+
+  return res.data.habit
+})
+
+// =====================
+// SLICE
+// =====================
+const slice = createSlice({
   name: 'habits',
-  initialState: {
-    habits: [],
-    status: 'idle',
-    error: null
-  },
+  initialState: { habits: [], status: 'idle', error: null },
   reducers: {},
-  extraReducers: (builder) => {
-    builder
-      // Fetch habits
-      .addCase(fetchHabits.pending, (state) => {
-        state.status = 'loading'
-      })
-      .addCase(fetchHabits.fulfilled, (state, action) => {
-        state.status = 'succeeded'
-        state.habits = action.payload
-      })
-      .addCase(fetchHabits.rejected, (state, action) => {
-        state.status = 'failed'
-        state.error = action.error.message
-      })
+  extraReducers: (b) => {
+    b.addCase(fetchHabits.pending, (s) => { s.status = 'loading' })
 
-      // Complete habit
-      .addCase(completeHabit.fulfilled, (state, action) => {
-        const updatedHabit = action.payload
+    b.addCase(fetchHabits.fulfilled, (s, a) => {
+      s.status = 'succeeded'
+      s.habits = a.payload
+    })
 
-        const index = state.habits.findIndex(
-          (habit) => habit._id === updatedHabit._id
-        )
+    b.addCase(completeHabit.fulfilled, (s, a) => {
+      const i = s.habits.findIndex(h => h._id === a.payload._id)
+      if (i !== -1) s.habits[i] = a.payload
+    })
 
-        if (index !== -1) {
-          state.habits[index] = updatedHabit
-        }
-      })
+    // ➕ AGREGAR NUEVO HÁBITO AL ESTADO
+    b.addCase(createHabit.fulfilled, (s, a) => {
+      s.habits.push(a.payload)
+    })
   }
 })
 
-export default habitsSlice.reducer
+export default slice.reducer
